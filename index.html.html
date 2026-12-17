@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Analisis Sistem Operasi EndeavourOS</title>
+<meta name="claude:search" content="Presentasi akademik interaktif 15 slide tentang EndeavourOS untuk mata kuliah Sistem Operasi. Navigasi keyboard, progress bar, mode fullscreen. Tema gelap ungu-biru bergaya terminal Linux, seperti slide deck teknologi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0a0a12;--bg2:#12121f;--line:#262640;--tx:#e8e8f4;--mu:#8e8eb0;--ac:#8b5cf6;--ac2:#38bdf8;--ok:#34d399;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+#deck{position:fixed;inset:0;top:env(safe-area-inset-top,0px);bottom:calc(56px + env(safe-area-inset-bottom,0px));background:radial-gradient(900px 500px at 85% -10%,#2a1a5e55,transparent),radial-gradient(700px 500px at -10% 110%,#0c3a5a55,transparent),var(--bg)}
+.slide{position:absolute;inset:0;padding:clamp(18px,4vw,56px) clamp(18px,6vw,88px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,22px);opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s,transform .5s,visibility .5s;overflow-y:auto}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-40px)}
+.slide>*{opacity:0;transform:translateY(14px)}
+.slide.active>*{animation:in .6s forwards}
+.slide.active>*:nth-child(2){animation-delay:.12s}.slide.active>*:nth-child(3){animation-delay:.24s}.slide.active>*:nth-child(4){animation-delay:.36s}.slide.active>*:nth-child(5){animation-delay:.48s}
+@keyframes in{to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,6vw,76px);line-height:1.02;letter-spacing:-.03em;font-weight:700}
+h2{font-size:clamp(24px,3.6vw,46px);letter-spacing:-.02em;line-height:1.1;font-weight:700}
+p,li{font-size:clamp(14px,1.6vw,20px);line-height:1.5;color:#c8c8e0}
+.g{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-family:'JetBrains Mono',monospace;font-size:clamp(11px,1.2vw,14px);color:var(--ac2)}
+.src{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu)}
+.grid{display:grid;gap:clamp(8px,1.4vw,16px)}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,1.6vw,22px)}
+.card b{display:block;font-size:clamp(15px,1.7vw,21px);margin-bottom:6px}
+.card p,.card li{font-size:clamp(12px,1.3vw,16px)}
+.card ul{padding-left:18px}
+.ic{font-size:clamp(22px,2.6vw,32px);margin-bottom:6px}
+.term{background:#07070d;border:1px solid var(--line);border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:clamp(11px,1.3vw,16px);overflow:hidden}
+.term .bar{background:#161628;padding:8px 12px;display:flex;gap:6px;align-items:center;color:var(--mu);font-size:12px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#444}
+.term pre{padding:14px;line-height:1.7;white-space:pre-wrap;font-family:inherit;color:#d0d0ea}
+.p{color:var(--ok)}.v{color:var(--ac)}.b{color:var(--ac2)}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--ac2);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+table{width:100%;border-collapse:collapse;font-size:clamp(11px,1.3vw,16px)}
+th,td{padding:clamp(6px,1vw,11px) clamp(6px,1vw,12px);text-align:left;border-bottom:1px solid var(--line);color:#c8c8e0}
+th{color:var(--ac2);font-weight:500;font-family:'JetBrains Mono',monospace;font-size:.85em}
+td:first-child{color:var(--tx);font-weight:500}
+.tw{overflow-x:auto;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.layer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:clamp(8px,1.4vh,14px) 18px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(90deg,#8b5cf61f,#38bdf81a)}
+.layer b{font-size:clamp(14px,1.6vw,20px)}.layer span{font-size:clamp(11px,1.2vw,15px);color:var(--mu);text-align:right}
+.ring{width:clamp(54px,7vw,84px);aspect-ratio:1;border-radius:50%;border:5px solid var(--line);border-top-color:var(--ac);border-right-color:var(--ac2);display:grid;place-items:center;font-size:clamp(18px,2.4vw,28px);animation:sp 6s linear infinite}
+.ring>*{animation:sp 6s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pill{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--mu);font-family:'JetBrains Mono',monospace}
+svg text{font-family:'JetBrains Mono',monospace;fill:#c8c8e0;font-size:12px}
+#ui{position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#0c0c18ee;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding-inline:clamp(10px,3vw,32px);gap:8px;z-index:20}
+#ui button{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:500 14px 'Space Grotesk',sans-serif;cursor:pointer;transition:border-color .2s}
+#ui button:hover,#ui button:focus-visible{border-color:var(--ac);outline:none}
+#cnt{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mu);min-width:64px;text-align:center}
+#pg{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));z-index:30;transition:width .4s}
+@media(max-width:760px){.c2,.c3,.c4,.c5{grid-template-columns:1fr 1fr}.c3.keep{grid-template-columns:1fr}.slide{justify-content:flex-start;padding-top:22px}.hide-m{display:none}}
+@media(max-width:480px){.c2,.c3,.c4,.c5{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.slide>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="pg"></div>
+<main id="deck">
+
+<!-- 1 -->
+<section class="slide">
+<span class="tag">// Sistem Operasi · Informatika · ITSB</span>
+<h1>ANALISIS SISTEM OPERASI <span class="g">ENDEAVOUROS</span></h1>
+<p style="max-width:760px">Analisis Kinerja, Optimasi, Sistem Terdistribusi, Perbandingan Desktop OS dan Mobile OS, serta Tren Sistem Operasi di Masa Depan.</p>
+<div class="grid c2" style="align-items:end">
+<div><p><b style="color:var(--tx)">Hexsel Aldoegasha Prasetiyo</b><br><span class="mono" style="font-size:.85em">NIM 51250092</span><br>Institut Teknologi dan Sains Bandung (ITSB)</p></div>
+<div class="term hide-m"><div class="bar"><i></i><i></i><i></i>&nbsp;endeavouros ~</div><pre><span class="p">[user@endeavour</span> ~<span class="p">]$</span> fastfetch
+<span class="v">OS</span>: EndeavourOS x86_64
+<span class="v">Base</span>: Arch Linux (rolling)
+<span class="v">Kernel</span>: Linux
+<span class="p">[user@endeavour</span> ~<span class="p">]$</span> <span class="cur"></span></pre></div></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+<span class="tag">02 / Latar belakang</span>
+<h2>Tanpa sistem operasi, komputer hanyalah <span class="g">perangkat keras</span></h2>
+<div class="grid c2">
+<div class="card"><div class="ic">🧠</div><b>Peran sistem operasi</b><ul><li>Menjembatani pengguna, aplikasi, dan perangkat keras</li><li>Mengatur CPU, memori, penyimpanan, dan perangkat I/O</li><li>Menjaga proses berjalan teratur dan aman</li></ul></div>
+<div class="card"><div class="ic">🌀</div><b>Mengapa EndeavourOS?</b><ul><li>Berbasis Arch Linux dengan rolling release</li><li>Konfigurasi kernel, proses, dan memori dapat dipelajari langsung</li><li>Cocok untuk eksperimen optimasi dan sistem terdistribusi</li></ul></div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+<span class="tag">03 / Profil</span>
+<h2>EndeavourOS: Arch Linux yang <span class="g">lebih mudah dipasang</span></h2>
+<p style="max-width:820px">Distribusi Linux turunan Arch dengan instalasi sederhana dan kebebasan memilih desktop environment. Proyek ini dikenal sebagai penerus komunitas Antergos, yang berhenti dikembangkan pada 2019.</p>
+<div class="grid c4">
+<div class="card"><div class="ic">🏛️</div><b>Basis Arch</b><p>Akses ke repositori dan ekosistem Arch.</p></div>
+<div class="card"><div class="ic">🔄</div><b>Rolling release</b><p>Pembaruan berkelanjutan tanpa versi besar.</p></div>
+<div class="card"><div class="ic">📦</div><b>Pacman</b><p>Manajer paket untuk pasang, perbarui, hapus.</p></div>
+<div class="card"><div class="ic">🖥️</div><b>Pilihan DE</b><p>KDE Plasma, Xfce, GNOME, dan lainnya.</p></div>
+</div>
+<span class="src">Sumber: endeavouros.com · wiki.archlinux.org</span>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+<span class="tag">04 / Arsitektur</span>
+<h2>Arsitektur sistem: dari perangkat keras ke pengguna</h2>
+<div style="display:flex;flex-direction:column;gap:7px;max-width:880px">
+<div class="layer"><b>User Interface</b><span>Desktop environment, terminal</span></div>
+<div class="layer"><b>Application Layer</b><span>Browser, editor, Docker, aplikasi pengguna</span></div>
+<div class="layer"><b>System Libraries</b><span>glibc dan pustaka fungsi untuk aplikasi</span></div>
+<div class="layer"><b>System Services</b><span>systemd dan layanan latar belakang</span></div>
+<div class="layer"><b>Kernel Linux</b><span>Proses, memori, perangkat, komunikasi</span></div>
+<div class="layer"><b>Hardware</b><span>CPU · RAM · GPU · Storage</span></div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+<span class="tag">05 / Analisis kinerja</span>
+<h2>Empat aspek kinerja yang diamati</h2>
+<div class="grid c4">
+<div class="card"><div class="ring"><span>⚙️</span></div><br><b>CPU Usage</b><p>Kernel membagi waktu prosesor ke proses lewat CPU scheduling.</p></div>
+<div class="card"><div class="ring"><span>🧩</span></div><br><b>RAM Usage</b><p>Memori dikelola dinamis; RAM penuh memperlambat sistem.</p></div>
+<div class="card"><div class="ring"><span>💾</span></div><br><b>Storage</b><p>Kecepatan disk memengaruhi booting dan pembukaan aplikasi.</p></div>
+<div class="card"><div class="ring"><span>⏱️</span></div><br><b>Boot Time</b><p>Dipengaruhi jumlah layanan aktif dan perangkat keras.</p></div>
+</div>
+<p>Hasil akhir bergantung pada spesifikasi perangkat, aplikasi yang berjalan, dan konfigurasi sistem.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+<span class="tag">06 / Metode pengujian</span>
+<h2>Mengukur kinerja dengan perintah Linux</h2>
+<div class="grid c2">
+<div class="term"><div class="bar"><i></i><i></i><i></i>&nbsp;terminal</div><pre><span class="p">$</span> <span class="b">htop</span>
+<span class="p">$</span> <span class="b">free -h</span>
+<span class="p">$</span> <span class="b">df -h</span>
+<span class="p">$</span> <span class="b">systemd-analyze</span></pre></div>
+<div class="tw"><table><tr><th>Parameter</th><th>Perintah</th><th>Hasil</th></tr>
+<tr><td>CPU</td><td class="mono">htop</td><td>Diisi dari pengujian</td></tr>
+<tr><td>RAM</td><td class="mono">free -h</td><td>Diisi dari pengujian</td></tr>
+<tr><td>Storage</td><td class="mono">df -h</td><td>Diisi dari pengujian</td></tr>
+<tr><td>Boot</td><td class="mono">systemd-analyze</td><td>Diisi dari pengujian</td></tr></table></div></div>
+<p>Langkah: ukur saat idle, catat waktu boot, jalankan beberapa aplikasi sekaligus, lalu amati perubahannya. Data diambil langsung dari perangkat yang digunakan.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+<span class="tag">07 / Optimasi</span>
+<h2>Lima cara mengoptimalkan EndeavourOS</h2>
+<div class="grid c5">
+<div class="card"><div class="ic">🗜️</div><b>ZRAM</b><p>Swap terkompresi di RAM; mengurangi akses ke disk saat memori sempit.</p></div>
+<div class="card"><div class="ic">🛠️</div><b>Layanan systemd</b><p>Tinjau layanan aktif, nonaktifkan yang tidak perlu dengan hati-hati.</p></div>
+<div class="card"><div class="ic">🐧</div><b>Kernel</b><p>Pilih versi kernel yang sesuai perangkat untuk kompatibilitas dan stabilitas.</p></div>
+<div class="card"><div class="ic">📦</div><b>Pacman</b><p>Perbarui rutin dengan <span class="mono">pacman -Syu</span> setelah membaca info pembaruan.</p></div>
+<div class="card"><div class="ic">🚀</div><b>Startup</b><p>Kurangi aplikasi otomatis agar boot cepat dan RAM lebih lega.</p></div>
+</div>
+<div class="term"><pre><span class="p">$</span> systemctl list-units --type=service --state=running</pre></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+<span class="tag">08 / Sistem terdistribusi</span>
+<h2>Banyak komputer, satu tujuan bersama</h2>
+<div class="grid c2" style="align-items:center">
+<ul style="padding-left:20px;display:grid;gap:10px"><li>Kumpulan komputer yang terhubung jaringan dan bekerja sama</li><li>Berbagi sumber daya, memproses data, dan menyediakan layanan</li><li>Linux populer karena mendukung jaringan, server, virtualisasi, dan container</li></ul>
+<svg viewBox="0 0 400 260" style="width:100%;max-height:44vh"><g stroke="#8b5cf6" stroke-width="1.5" fill="none" stroke-dasharray="5 4"><path d="M200 130L70 50M200 130L330 50M200 130L70 210M200 130L330 210"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.2s" repeatCount="indefinite"/></path></g>
+<g fill="#12121f" stroke="#38bdf8" stroke-width="1.5"><rect x="150" y="105" width="100" height="50" rx="10"/><rect x="25" y="25" width="90" height="50" rx="10"/><rect x="285" y="25" width="90" height="50" rx="10"/><rect x="25" y="185" width="90" height="50" rx="10"/><rect x="285" y="185" width="90" height="50" rx="10"/></g>
+<g text-anchor="middle"><text x="200" y="134">Jaringan</text><text x="70" y="54">Node A</text><text x="330" y="54">Node B</text><text x="70" y="214">Node C</text><text x="330" y="214">Node D</text></g></svg></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+<span class="tag">09 / Implementasi</span>
+<h2>Sistem terdistribusi di ekosistem Linux</h2>
+<div class="grid c4">
+<div class="card"><div class="ic">☁️</div><b>Cloud Computing</b><p>Sumber daya komputasi lewat internet; mayoritas server cloud berbasis Linux.</p></div>
+<div class="card"><div class="ic">🐳</div><b>Containerization</b><p>Aplikasi terisolasi memakai Docker, memanfaatkan fitur kernel Linux.</p></div>
+<div class="card"><div class="ic">🕸️</div><b>Cluster</b><p>Beberapa komputer digabung untuk mengerjakan tugas bersama.</p></div>
+<div class="card"><div class="ic">🗄️</div><b>Distributed Storage</b><p>Data disimpan di banyak mesin yang saling terhubung.</p></div>
+</div>
+<p>EndeavourOS dapat dipakai sebagai lingkungan belajar: memasang server, menjalankan Docker, dan mempraktikkan komunikasi antarperangkat.</p>
+<span class="src">Sumber: docs.docker.com · docs.kernel.org</span>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+<span class="tag">10 / Desktop vs Mobile</span>
+<h2>Desktop OS dan Mobile OS</h2>
+<div class="tw"><table><tr><th>Aspek</th><th>Desktop OS</th><th>Mobile OS</th></tr>
+<tr><td>Perangkat</td><td>Laptop dan PC</td><td>Smartphone dan tablet</td></tr>
+<tr><td>Antarmuka</td><td>Keyboard dan mouse</td><td>Layar sentuh</td></tr>
+<tr><td>Multitasking</td><td>Lebih fleksibel</td><td>Dibatasi kebijakan sistem</td></tr>
+<tr><td>Daya</td><td>Performa dan fleksibilitas</td><td>Efisiensi baterai</td></tr>
+<tr><td>Keamanan</td><td>Hak akses pengguna dan sistem</td><td>Sandbox dan kontrol izin</td></tr>
+<tr><td>Instalasi aplikasi</td><td>Lebih bebas</td><td>Toko aplikasi atau mekanisme khusus</td></tr></table></div>
+<p>EndeavourOS dan Android sama-sama memakai kernel Linux, tetapi dirancang untuk tujuan yang berbeda.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+<span class="tag">11 / Perbandingan OS</span>
+<h2>EndeavourOS, Windows, Android, iOS, HarmonyOS</h2>
+<div class="tw"><table><tr><th>OS</th><th>Kategori</th><th>Pengembang</th><th>Ciri utama</th></tr>
+<tr><td>EndeavourOS</td><td>Desktop</td><td>Komunitas</td><td>Arch, rolling release, sangat dapat dikonfigurasi</td></tr>
+<tr><td>Windows</td><td>Desktop</td><td>Microsoft</td><td>Dukungan aplikasi dan perangkat keras luas</td></tr>
+<tr><td>Android</td><td>Mobile</td><td>Google</td><td>Kernel Linux, ekosistem aplikasi terbuka luas</td></tr>
+<tr><td>iOS</td><td>Mobile</td><td>Apple</td><td>Integrasi perangkat keras dan lunak Apple</td></tr>
+<tr><td>HarmonyOS</td><td>Multi-perangkat</td><td>Huawei</td><td>Konektivitas banyak perangkat dalam satu ekosistem</td></tr></table></div>
+<span class="src">Sumber: source.android.com · learn.microsoft.com · support.apple.com/guide/security</span>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+<span class="tag">12 / Tren masa depan</span>
+<h2>Arah perkembangan sistem operasi</h2>
+<div class="grid c5">
+<div class="card"><div class="ic">🤖</div><b>AI</b><p>Pengaturan sumber daya dan deteksi anomali.</p></div>
+<div class="card"><div class="ic">🔒</div><b>Immutable OS</b><p>Inti sistem dikunci; perubahan lewat pembaruan terkontrol.</p></div>
+<div class="card"><div class="ic">☁️</div><b>Cloud</b><p>Data dan lingkungan kerja lintas perangkat.</p></div>
+<div class="card"><div class="ic">🛡️</div><b>Keamanan</b><p>Enkripsi, Secure Boot, MFA, isolasi aplikasi.</p></div>
+<div class="card"><div class="ic">🔋</div><b>Efisiensi energi</b><p>CPU dan GPU diatur lebih cerdas untuk laptop dan IoT.</p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+<span class="tag">13 / Riset dan prediksi</span>
+<h2>Peran AI dalam sistem operasi masa depan</h2>
+<div class="grid c3 keep">
+<div class="card"><div class="ic">📊</div><b>Pengelolaan sumber daya</b><p>Mempelajari pola penggunaan aplikasi untuk mengatur prioritas proses dan alokasi memori lebih efisien.</p></div>
+<div class="card"><div class="ic">🕵️</div><b>Keamanan</b><p>Mendeteksi aktivitas mencurigakan dan perilaku tidak wajar secara otomatis.</p></div>
+<div class="card"><div class="ic">⚡</div><b>Otomatisasi</b><p>Memberi rekomendasi optimasi dan perawatan sistem tanpa konfigurasi manual.</p></div>
+</div>
+<p>Tantangannya: privasi, keamanan data, dan kebutuhan komputasi tambahan.</p>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+<span class="tag">14 / Kesimpulan</span>
+<h2>Kesimpulan</h2>
+<div class="grid c2">
+<div class="card"><b>Kinerja</b><p>Kernel Linux mengatur CPU, RAM, storage, dan proses; dipantau dengan htop, free, df, systemd-analyze.</p></div>
+<div class="card"><b>Optimasi</b><p>ZRAM, layanan systemd, pemilihan kernel, pembaruan Pacman, dan pengurangan aplikasi startup.</p></div>
+<div class="card"><b>Sistem terdistribusi</b><p>Linux mendukung cloud, container, cluster, dan distributed storage.</p></div>
+<div class="card"><b>Perbandingan dan masa depan</b><p>Desktop OS unggul fleksibel, mobile OS unggul mobilitas dan efisiensi; ke depan dipengaruhi AI, cloud, keamanan, dan efisiensi energi.</p></div>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" style="align-items:center;text-align:center">
+<h1 class="g" style="font-size:clamp(40px,10vw,120px)">THANK YOU</h1>
+<p>Hexsel Aldoegasha Prasetiyo · 51250092<br>Informatika · Institut Teknologi dan Sains Bandung</p>
+<div class="term" style="min-width:min(380px,90%)"><pre><span class="p">$</span> echo "Terima kasih"<br>Terima kasih<br><span class="p">$</span> <span class="cur"></span></pre></div>
+</section>
+
+</main>
+<nav id="ui">
+<button id="prev" aria-label="Slide sebelumnya">‹ Prev</button>
+<span id="cnt">1 / 15</span>
+<span>
+<button id="fs" aria-label="Layar penuh">⛶ <span class="hide-m">Fullscreen</span></button>
+<button id="next" aria-label="Slide berikutnya">Next ›</button></span>
+</nav>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.slide')),n=S.length,i=0;
+function go(k,skip){
+  i=Math.max(0,Math.min(n-1,k));
+  S.forEach(function(s,j){s.classList.toggle('active',j===i);s.classList.toggle('prev',j<i);if(j===i)s.scrollTop=0});
+  document.getElementById('cnt').textContent=(i+1)+' / '+n;
+  document.getElementById('pg').style.width=((i+1)/n*100)+'%';
+  try{if(!skip)history.replaceState(null,'','#'+(i+1))}catch(e){}
+}
+document.getElementById('next').onclick=function(){go(i+1)};
+document.getElementById('prev').onclick=function(){go(i-1)};
+document.getElementById('fs').onclick=function(){
+  try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(n-1);
+  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(i+(d<0?1:-1));x0=null},{passive:true});
+function fromHash(){var h=parseInt((location.hash||'').slice(1),10);return h>0?h-1:0}
+window.addEventListener('hashchange',function(){go(fromHash(),true)});
+go(fromHash(),true);
+})();
+</script>
+</body>
+</html>
